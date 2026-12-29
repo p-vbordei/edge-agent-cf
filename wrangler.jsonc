@@ -1,0 +1,59 @@
+{
+  "name": "edge-agent-cf",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-11",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "AGENT",
+        "class_name": "Agent"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["Agent"]
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "vectorize": [
+    {
+      "binding": "VECTORIZE",
+      "index_name": "agent-memory-index"
+    }
+  ],
+  "triggers": {
+    "crons": ["* * * * *"]
+  },
+  "workers_dev": true,
+  "vars": {
+    "MODEL_PROVIDER": "deepseek",
+    "SERVER_NAME": "agent-cf.workers.dev",
+    "LLM_MODEL": "deepseek-v4-flash-vision-exp",
+    "AUTH_TOKEN": "",
+    "AUTO_MAINTENANCE": "true",
+    "MATRIX_HOMESERVER_URL": "https://matrix.example.com",
+    "MATRIX_USER_ID": "@agent:matrix.example.com",
+    "MATRIX_REQUIRE_MENTION": "false",
+    "MATRIX_ENABLED": "false",
+    "MAIL_API_URL": "https://mail.example.com",
+    "PMTOOL_API_URL": "https://pm.example.com",
+    "WHATSAPP_PHONE_NUMBER_ID": "",
+    "WHATSAPP_VERIFY_TOKEN": "change-me-whatsapp-verify-token",
+    "HITL_STRICT": "false",
+    "CF_ZONE_ID": "",
+    "TELEGRAM_BOT_TOKEN": "",
+    "TELEGRAM_WEBHOOK_SECRET": "",
+    "NOSTR_WEBHOOK_SECRET": "",
+    "NOSTR_AGENT_PUBKEY": "",
+    "WEBHOOK_SECRET": "",
+    "WHATSAPP_BRIDGE_SECRET": "",
+    "LLM_FALLBACK_MODEL": "@cf/meta/llama-3.1-8b-instruct",
+    "GITHUB_REPO": "p-vbordei/edge-agent-cf",
+    "AUTO_SELF_REVIEW": "true"
+  }
+}

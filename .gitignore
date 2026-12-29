@@ -1,0 +1,11 @@
+node_modules
+.wrangler
+dist
+.dev.vars
+.DS_Store
+
+node_modules/
+.wrangler/
+.dev.vars*
+dist/
+tmp/

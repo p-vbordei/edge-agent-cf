@@ -1,0 +1,39 @@
+# ------------------------------------------------------------------
+# agent-cf — optional secrets / overrides for `wrangler dev`.
+# Copy to `.dev.vars` (git-ignored) and fill in. Nothing here is required
+# for the default mock-only local run.
+# ------------------------------------------------------------------
+
+# Real Workers AI + Vectorize in local dev.
+# Option A (recommended): login once instead of tokens:
+#   wrangler login
+# Option B: put a token in THIS file. Depending on the wrangler version,
+# either of these pairs is used for remote bindings (AI binding, VECTORIZE):
+#   CLOUDFLARE_API_TOKEN=<your_api_token>
+#   WAI_ACCOUNT_ID=<your_cloudflare_account_id>
+#   WAI_API_TOKEN=<your_api_token>
+# Then switch the provider to the real one (see README), e.g. via:
+#   wrangler dev --port 8787 --var MODEL_PROVIDER:workersai
+# Note: Vectorize cannot be exercised in local dev ("not supported" —
+# bindings proxy to the remote API). Test vectorized recall with remote
+# code or after `wrangler deploy`.
+
+# DeepSeek API provider (MODEL_PROVIDER=deepseek)
+# DEEPSEEK_API_KEY=sk-...
+# LLM_MODEL=deepseek-v4-flash-vision-exp
+
+# OpenAI or OpenAI-compatible provider (MODEL_PROVIDER=openai)
+# OPENAI_API_KEY=sk-...
+# OPENAI_BASE_URL=https://api.openai.com/v1/chat/completions
+# LLM_MODEL=gpt-4o-mini
+
+# Optional HTTP auth for all /agent/* POST routes and WebSocket upgrade.
+# Empty (default) = auth disabled. When set, send:
+#   Authorization: Bearer <AUTH_TOKEN>
+# (WebSocket also accepts ?access_token=<AUTH_TOKEN>)
+# AUTH_TOKEN=change-me
+
+# Optional hourly auto-maintenance alarm inside each Durable Object.
+# When "true", conversations older than 24h are compacted into one
+# deterministic "[Summary]" system message hourly.
+# AUTO_MAINTENANCE=true
